@@ -1,0 +1,44 @@
+import Autenticacao, { CancelarObservacao, ObservadorUsuario } from "../../firebase/auth/Autenticacao"
+import Colecao from "../../firebase/db/Colecao"
+import Usuario from "./Usuario"
+
+export default class UsuarioService {
+    private _autenticacao = new Autenticacao()
+    private _colecao = new Colecao()
+    private _caminho = "usuarios"
+
+    monitorarAutenticacao(observador: ObservadorUsuario): CancelarObservacao {
+        return this._autenticacao.monitorar(async usuario => {
+            observador(usuario ? {
+                ...usuario,
+                ...await this.consultar(usuario.email)
+            } : null)
+        })
+    }
+
+    async loginGoogle(): Promise<Usuario | null> {
+        const usuario = await this._autenticacao.loginGoogle()
+        if (!usuario) return null
+
+        let usuarioDoBanco = await this.consultar(usuario.email)
+        if (!usuarioDoBanco) usuarioDoBanco = await this.salvar(usuario)
+
+        return { ...usuario, ...usuarioDoBanco }
+    }
+
+    logout(): Promise<void> {
+        return this._autenticacao.logout()
+    }
+
+    async salvar(usuario: Usuario) {
+        return await this._colecao.salvar(
+            usuario, this._caminho, usuario.email
+        )
+    }
+
+    async consultar(email: string) {
+        return await this._colecao.consultarPorId(
+            this._caminho, email
+        )
+    }
+}

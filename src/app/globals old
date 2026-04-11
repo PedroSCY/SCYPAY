@@ -1,0 +1,58 @@
+@import '@mantine/core/styles.css';
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --gradient-start: var(--color-zinc-100);
+  --gradient-middle: var(--color-white);
+  --gradient-end: var(--color-zinc-100);
+
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+
+    --gradient-start: var(--color-zinc-900);
+    --gradient-middle: var(--color-black);
+    --gradient-end: var(--color-zinc-900);
+
+  }
+}
+
+@utility gradient-base {
+  background-image: linear-gradient(
+    to right,
+    var(--gradient-start),
+    var(--gradient-middle),
+    var(--gradient-end)
+  );
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* 
+@theme: Substitui o objeto theme do antigo arquivo de configuração. Nele, você define suas variáveis de design (cores, fontes, espaçamentos). O Tailwind transforma automaticamente variáveis CSS como --color-primary em classes como text-primary.
+
+@theme inline: Permite definir ou sobrescrever o tema dentro de um bloco de CSS sem limpar o tema padrão do Tailwind. É o que você já está usando no seu exemplo.
+
+@utility: A forma oficial de criar classes personalizadas que se comportam como utilitários nativos (ganhando suporte a variantes como hover:, md:, dark:, etc.).
+
+@variant: Usada para criar seletores personalizados (ex: uma variante para quando um elemento tem um atributo específico).
+
+@media: O Tailwind v4 detecta automaticamente breakpoints definidos como variáveis CSS dentro do @theme, então você pode usar @media padrão do CSS ou as variantes de tela (sm:, lg:) que ele sincroniza.
+*/

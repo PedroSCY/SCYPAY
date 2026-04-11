@@ -1,12 +1,15 @@
-import Area from "../comum/Area";
+import Area from "../shared/Area";
 import Vantagem from "./Vantagem";
-import vantagem1 from "../../../../public/vantagem-1.jpg"
-import vantagem2 from "../../../../public/vantagem-2.jpg"
-import vantagem3 from "../../../../public/vantagem-3.jpg"
+import vantagem1 from "../../../../public/vantagem-1.jpg";
+import vantagem2 from "../../../../public/vantagem-2.jpg";
+import vantagem3 from "../../../../public/vantagem-3.jpg";
 
 export default function Vantagens() {
-  return (
-    <Area id="vantagens" className="bg-conic-60 from-green-50 to-emerald-200 dark:from-zinc-900 dark:to-black py-16 sm:py-36">
+    return (
+        <Area
+            id="vantagens"
+            className="bg-conic-60 from-green-50 to-emerald-200 dark:from-zinc-900 dark:to-black py-16 sm:py-36"
+        >
             <div className="flex flex-col items-center gap-y-16 sm:gap-y-36">
                 <Vantagem
                     imagem={vantagem1}
@@ -28,5 +31,5 @@ export default function Vantagens() {
                 />
             </div>
         </Area>
-  )
+    );
 }

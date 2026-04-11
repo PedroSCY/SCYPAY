@@ -1,12 +1,15 @@
-import Area from "../comum/Area";
+import Area from "../shared/Area";
 import Depoimento from "./Depoimento";
 
 export default function Depoimentos() {
-  return (
-        <Area id="depoimentos" className={`
+    return (
+        <Area
+            id="depoimentos"
+            className={`
             bg-linear-160 from-emerald-100 to-zinc-100 dark:bg-linear-to-b dark:from-zinc-950 dark:to-zinc-900
             py-10 sm:py-20 scroll-smooth
-        `}>
+        `}
+        >
             <div className={`flex flex-col justify-center items-center`}>
                 <h2 className="font-thin text-foreground/60 text-2xl sm:text-4xl mb-11 text-center">
                     As pessoas estão dizendo...
@@ -34,5 +37,5 @@ export default function Depoimentos() {
                 </div>
             </div>
         </Area>
-    )
+    );
 }

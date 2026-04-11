@@ -1,41 +1,137 @@
 @import "tailwindcss";
+@import '@mantine/core/styles.css';
+@import '@mantine/dates/styles.css';
 
 :root {
+  /* --- LIGHT THEME (Padrão) --- */
+
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #000000;
 
-  --gradient-start: var(--color-zinc-100);
-  --gradient-middle: var(--color-white);
-  --gradient-end: var(--color-zinc-100);
+  --bg-lv1: #f4f4f5; /* zinc-100 */
+  --bg-lv2: #e4e4e7; /* zinc-200 */
+  --bg-lv3: #d4d4d8; /* zinc-300 */
 
+  --fg-lv1: #09090b; /* zinc-950 */
+  --fg-lv2: #3f3f46; /* zinc-700 */
+  --fg-lv3: #71717a; /* zinc-500 */
+
+  --border-lv1: #e4e4e7;
+  --border-lv2: #d4d4d8;
+
+  /* Primary (#00CC88) */
+  --primary-lighter: #d9f9ee;
+  --primary-light: #66e0b7;
+  --primary-base: #00cc88;
+  --primary-dark: #00a36d;
+  --primary-darker: #007a52;
+
+  /* Secondary (#006644) */
+  --secondary-lighter: #e6f0ec;
+  --secondary-light: #338569;
+  --secondary-base: #006644;
+  --secondary-dark: #004d33;
+  --secondary-darker: #003322;
+
+  /* Accent (#0092b8) */
+  --accent-lighter: #e6f4f8;
+  --accent-light: #4db3cd;
+  --accent-base: #0092b8;
+  --accent-dark: #007593;
+  --accent-darker: #00586e;
+
+  /* Status */
+  --success: #10b981;
+  --error: #ef4444;
+  --warning: #f59e0b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+[data-mantine-color-scheme='dark'] {
+  /* --- DARK THEME --- */
+
+  --background: #0a0a0a;
+  --foreground: #ededed;
+
+  --bg-lv1: #18181b; /* zinc-900 */
+  --bg-lv2: #27272a; /* zinc-800 */
+  --bg-lv3: #3f3f46; /* zinc-700 */
+
+  --fg-lv1: #fafafa; /* zinc-50 */
+  --fg-lv2: #e4e4e7; /* zinc-200 */
+  --fg-lv3: #a1a1aa; /* zinc-400 */
+
+  --border-lv1: #27272a;
+  --border-lv2: #3f3f46;
+
+  /* No Dark, podemos manter as mesmas variantes ou saturar levemente */
+  /* As variáveis primary/secondary/accent aqui herdam as definidas acima */
+}
+
+@theme {
+  /* Mapeamento para Tailwind */
   --font-sans: var(--font-nunito), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
 
-    --gradient-start: var(--color-zinc-900);
-    --gradient-middle: var(--color-black);
-    --gradient-end: var(--color-zinc-900);
+  --color-bg-1: var(--bg-lv1);
+  --color-bg-2: var(--bg-lv2);
+  --color-bg-3: var(--bg-lv3);
 
-  }
+  --color-fg-1: var(--fg-lv1);
+  --color-fg-2: var(--fg-lv2);
+  --color-fg-3: var(--fg-lv3);
+
+  --color-border-lv1: var(--border-lv1);
+  --color-border-lv2: var(--border-lv2);
+
+  /* Primary Variants */
+  --color-primary-lighter: var(--primary-lighter);
+  --color-primary-light: var(--primary-light);
+  --color-primary: var(--primary-base);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-darker: var(--primary-darker);
+
+  /* Secondary Variants */
+  --color-secondary-lighter: var(--secondary-lighter);
+  --color-secondary-light: var(--secondary-light);
+  --color-secondary: var(--secondary-base);
+  --color-secondary-dark: var(--secondary-dark);
+  --color-secondary-darker: var(--secondary-darker);
+
+  /* Accent Variants */
+  --color-accent-lighter: var(--accent-lighter);
+  --color-accent-light: var(--accent-light);
+  --color-accent: var(--accent-base);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-darker: var(--accent-darker);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
 }
 
 @utility gradient-base {
   background-image: linear-gradient(
     to right,
-    var(--gradient-start),
-    var(--gradient-middle),
-    var(--gradient-end)
+    var(--bg-lv1),
+    var(--background),
+    var(--bg-lv1)
   );
+}
+
+@utility gradient-brand {
+  background-image: linear-gradient(
+    to right,
+    var(--primary-base),
+    var(--accent-base)
+  );
+}
+
+@utility pagina {
+  @apply flex flex-col min-h-screen gradient-base;
 }
 
 body {
@@ -43,6 +139,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
 }
+
 
 /* 
 @theme: Substitui o objeto theme do antigo arquivo de configuração. Nele, você define suas variáveis de design (cores, fontes, espaçamentos). O Tailwind transforma automaticamente variáveis CSS como --color-primary em classes como text-primary.

@@ -1,5 +1,5 @@
-import Area from "../comum/Area";
-import Logo from "../comum/Logo";
+import Area from "../shared/Area";
+import Logo from "../shared/Logo";
 import Menu from "./Menu";
 
 export default function Cabecalho() {

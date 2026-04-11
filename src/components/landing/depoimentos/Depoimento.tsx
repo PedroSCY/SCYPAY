@@ -21,7 +21,7 @@ export default function Depoimento(props: DepoimentoProps) {
                 width={80}
                 height={80}
                 className={`
-                    max-w-20 max-h-20 object-cover
+                    w-auto h-auto object-cover
                     rounded-tl-xl rounded-b-xl
                 `}
             />

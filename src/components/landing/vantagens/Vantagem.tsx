@@ -1,31 +1,39 @@
-import { StaticImageData } from "next/image"
-import ImagemResponsiva from "../comum/ImagemResponsiva"
+import { StaticImageData } from "next/image";
+import ImagemResponsiva from "../shared/ImagemResponsiva";
 
 export interface VantagemProps {
-    imagem: string | StaticImageData
-    titulo: string
-    subtitulo?: string
-    inverter?: boolean
+    imagem: string | StaticImageData;
+    titulo: string;
+    subtitulo?: string;
+    inverter?: boolean;
 }
 
 export default function Vantagem(props: VantagemProps) {
     return (
-        <div className={`
+        <div
+            className={`
             flex flex-col justify-around items-center w-full gap-6
-            ${props.inverter ? 'sm:flex-row-reverse' : 'sm:flex-row'}
-        `}>
+            ${props.inverter ? "sm:flex-row-reverse" : "sm:flex-row"}
+        `}
+        >
             <ImagemResponsiva
                 imagem={props.imagem}
-                className={props.inverter ? 'sm:rotate-6' : 'sm:-rotate-6'}
+                className={props.inverter ? "sm:rotate-6" : "sm:-rotate-6"}
             />
-            <div className={`
+            <div
+                className={`
                 flex flex-col gap-y-6 sm:w-87.5
                 text-center sm:text-left
-            `}>
-                <div className={`
+            `}
+            >
+                <div
+                    className={`
                     flex flex-col text-zinc-700 dark:text-white
                     font-black text-2xl sm:text-4xl
-                `}>{props.titulo}</div>
+                `}
+                >
+                    {props.titulo}
+                </div>
                 {props.subtitulo && (
                     <span className="font-light text-base sm:text-lg text-foreground/80">
                         {props.subtitulo}
@@ -33,5 +41,5 @@ export default function Vantagem(props: VantagemProps) {
                 )}
             </div>
         </div>
-    )
+    );
 }
