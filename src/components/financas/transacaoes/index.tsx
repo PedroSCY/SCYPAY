@@ -30,11 +30,11 @@ export default function Transacoes(props: TransacoesProps) {
         sub="Suas transações organizadas por Mês!"
         className="mb-5"
       />
-      <div className="flex justify-between items-center mb-5">
+      <div className="flex flex-col-reverse gap-y-4 sm:flex-row justify-between items-center mb-5">
         <div className="flex items-center gap-3">
           <CampoMesAno data={props.data} dataMudou={props.dataMudou} />
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 w-full justify-between flex-row-reverse sm:flex-row sm:justify-center sm:w-fit">
           <NovaTransacao transacaoAlterada={props.transacaoAlterada} />
           <SegmentedControl
             value={tipoExibicao}

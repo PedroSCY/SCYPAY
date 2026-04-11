@@ -1,6 +1,11 @@
+"use client"
+import useAuth from "@/data/hooks/useAuth";
 import { IconArrowRight, IconVideo } from "@tabler/icons-react";
 
 export default function Slogan() {
+
+    const {loginGoogle} = useAuth()
+
     function renderizarFrase() {
         return (
             <div
@@ -51,11 +56,11 @@ export default function Slogan() {
             <div className="flex justify-center sm:justify-start items-center gap-2">
                 <div
                     className={`
-                    flex items-center gap-2 cursor-pointer
+                    flex items-center gap-2 cursor-pointer select-none
                     bg-linear-to-r from-emerald-500 to-cyan-600
                     text-white px-5 py-2.5
                     rounded-md
-                `}
+                `} onClick={loginGoogle}
                 >
                     <span className="font-thin md:text-sm text-base">
                         Iniciar <span className="hidden sm:inline">Agora</span>
@@ -69,7 +74,7 @@ export default function Slogan() {
                 `}
                 >
                     <IconVideo stroke={1} />
-                    <span className="font-thin md:text-sm text-base">
+                    <span className="font-thin md:text-sm text-base select-none">
                         <span className="hidden sm:inline">Assista o</span>{" "}
                         Vídeo
                     </span>
