@@ -39,8 +39,8 @@ export default function Resumo(props: ResumoProps) {
                 titulo="Total"
                 valor={total}
                 icone={IconArrowsDoubleNeSw}
-                iconeClassName="text-blue-500"
-                valorClassName={total > 0 ? "text-green-400" : total < 0 ? "text-red-400" : ""}
+                iconeClassName="text-accent"
+                valorClassName={total > 0 ? "text-primary" : total < 0 ? "text-error" : ""}
             />
         </div>
     )

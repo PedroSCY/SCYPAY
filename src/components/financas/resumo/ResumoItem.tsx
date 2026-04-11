@@ -12,10 +12,10 @@ export interface ResumoItemProps {
 export default function ResumoItem({ icone: Icone, ...props}: ResumoItemProps) {
     return (
         <div className={`
-            relative flex flex-col bg-black pt-4 pb-3 px-5 rounded-lg
-            border border-zinc-800 text-white
+            relative flex flex-col  pt-4 pb-3 px-5 bg-bg-1 rounded-xl
+            border border-bg-2 shadow-md text-fg-2
         `}>
-            <div className="text-sm text-zinc-500">{props.titulo}</div>
+            <div className="text-sm text-fg-3">{props.titulo}</div>
             <div className="flex justify-between items-center">
                 <span className={`text-3xl font-black ${props.valorClassName ?? ''}`}>
                     {Dinheiro.formatar(props.valor)}
